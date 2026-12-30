@@ -25,6 +25,13 @@
         window.addEventListener('scroll', onScroll, { passive: true });
       }
 
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('nav--open')) {
+          nav.classList.remove('nav--open');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
       const here = location.pathname.replace(/\/+$/, '');
       document.querySelectorAll('.nav__link').forEach(a => {
         a.addEventListener('click', () => {
