@@ -11,7 +11,7 @@
         });
       }
 
-      const applyScrolled = (on) => nav.classList.toggle('nav--scrolled', on);
+      const applyScrolled = (on) => { if (nav) nav.classList.toggle('nav--scrolled', on); };
 
       if ('IntersectionObserver' in window && sentinel) {
         const io = new IntersectionObserver(
